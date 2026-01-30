@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 10 ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* สไตล์ไอคอนจดหมาย */
+        .mail-icon {
+            font-size: 80px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .mail-icon:hover { transform: scale(1.2) rotate(5deg); }
+
+        /* สไตล์ Popup */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 25px;
+            border: 2px solid #000;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 20px;
+            position: relative;
+            text-align: center;
+        }
+
+        textarea {
+            width: 100%; height: 150px; margin: 15px 0;
+            padding: 12px; border: 2px solid #ff4d6d;
+            border-radius: 10px; font-family: inherit;
+            resize: none; box-sizing: border-box;
+        }
+
+        .close-btn { position: absolute; right: 15px; top: 10px; font-size: 24px; cursor: pointer; color: #999; }
+
+        /* สไตล์สำหรับปุ่มที่ยังกดไม่ได้ */
+        .btn-disabled {
+            background-color: #ccc !important;
+            cursor: not-allowed !important;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container"
+            style="background-color: white;
+                    width: 600px;
+                    height: 500px;
+                    padding: 30px;
+                    border: 2px solid #000;
+                    border-radius: 15px;
+                    position: relative;">
+        <div class="content-box"
+                style="height: 330px;
+                flex-grow: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;">
+            ເກມສຸດທ້າຍ <br> ຕອບແລ້ວມີເຊີໄພຣ໌ດ້ວຍນະ 😁 <br>
+            
+            <div class="mail-icon" onclick="openModal()">📩</div> <br>
+            <p id="status-text" style="font-size: 14px;">ກົດທີ່ກ່ອງຈົດໝາຍ</p>
+        </div>
+
+        <div class="button-zone">
+            <button class="btn btn-green btn-disabled" id="next-btn" onclick="sayYes()" disabled>ໄປຕໍ່</button>
+        </div>
+    </div>
+
+    <div id="loveModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3>ຂຽນຄວາມໃນໃຈ ❤️</h3>
+            
+            <form id="love-form">
+                <input type="hidden" name="access_key" value="e26c7d2c-2909-4ec9-ac54-f6f447b70df3">
+                <textarea name="message" id="message-text" placeholder="ບອກຄວາມຮູ້ສຶກຂອງທ່ານ..." required></textarea>
+                <button type="submit" id="submit-btn" class="btn btn-green" style="width: 100%;">ສົ່ງຈົດໝາຍ</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const loveForm = document.getElementById('love-form');
+        const nextBtn = document.getElementById('next-btn');
+        const statusText = document.getElementById('status-text');
+
+        function openModal() { document.getElementById("loveModal").style.display = "block"; }
+        function closeModal() { document.getElementById("loveModal").style.display = "none"; }
+
+        // ปิด Popup เมื่อคลิกข้างนอกกล่อง
+        window.onclick = function(event) {
+            let modal = document.getElementById("loveModal");
+            if (event.target == modal) { closeModal(); }
+        }
+
+        // ฟังก์ชันการส่งฟอร์มแบบไม่เปลี่ยนหน้า (AJAX)
+        loveForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // ป้องกันการ Refresh หน้าเว็บ
+            
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.innerText = "ກຳລັງສົ່ງ...";
+            submitBtn.disabled = true;
+
+            const formData = new FormData(loveForm);
+            
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    // --- เมื่อส่งสำเร็จ ---
+                    closeModal();
+                    alert("ສົ່ງຈົດໝາຍຮຽບຮ້ອຍແລ້ວ! ❤️");
+                    
+                    // ปลดล็อคปุ่ม "ໄປຕໍ່"
+                    nextBtn.disabled = false;
+                    nextBtn.classList.remove('btn-disabled');
+                    
+                    // เปลี่ยนข้อความบอกสถานะ
+                    statusText.innerHTML = "ສົ່ງແລ້ວ! ກົດປຸ່ມ <b>'ໄປຕໍ່'</b> ໄດ້ເລີຍ 😍";
+                    statusText.style.color = "green";
+                } else {
+                    alert("ເກີດຂໍ້ຜິດພາດ ກະລຸນາລອງໃໝ່");
+                    submitBtn.innerText = "ສົ່ງຈົດໝາຍ";
+                    submitBtn.disabled = false;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("ບໍ່ສາມາດເຊື່ອມຕໍ່ໄດ້");
+            });
+        });
+
+        function sayYes() {
+            window.location.href = "page11.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 1 ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <div class="content-box" id="main-content">
+            ວ້າວວວ ກົດມາຈິງໆດ້ວຍ 🤭 <br> ມີຄຳຖາມ ຈະຕອບໄມມ ❤️
+        </div>
+
+        <div class="button-zone">
+            <button class="btn btn-red" id="btn-b" onclick="sayNo()">ບໍ່ຕອບ</button>
+            <button class="btn btn-green" id="btn-n" onclick="sayYes()">ຕອບສິ</button>
+        </div>
+    </div>
+
+    <script>
+        // ເມື່ອກົດປຸ່ມສີຂຽວ ແລ້ວໄປຫນ້າຕໍ່ໄປ
+        function sayYes() {
+            window.location.href = "page2.html";
+        }
+
+        // ເມື່ອກົດປຸ່ມສີແດງ (ປຸ່ມຍ້າຍຫນີ)
+        function sayNo() {
+            const btn = document.getElementById('btn-b');
+            btn.innerText = "ຄືບໍ່ຕອບ!!!";
+            // ສ່ຳຕຳແຫນ່ງການຍ້າຍ
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>

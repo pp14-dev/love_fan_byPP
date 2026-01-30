@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 6 ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <div class="content-box" id="main-content">
+            ເກມແລກ <br> ທ້າຍວັນຄົບຮອບ ..ປີ..ເດືອນ
+        </div>
+
+        <div class="button-zone">
+            <button class="btn btn-green" id="btn-b" onclick="sayNo(this)">1Y6</button>
+            <button class="btn btn-green" id="btn-b" onclick="sayNo(this)">1Y8</button>
+            <button class="btn btn-green" id="btn-n" onclick="sayYes()">1Y7</button>
+        </div>
+    </div>
+
+    <script>
+        // ເມື່ອກົດປຸ່ມສີຂຽວ ແລ້ວໄປຫນ້າຕໍ່ໄປ
+        function sayYes() {
+            window.location.href = "page7.html";
+        }
+
+        // ເມື່ອກົດປຸ່ມສີແດງ (ປຸ່ມຍ້າຍຫນີ)
+        function sayNo(el) {
+            el.innerText = "ຄິດດີໆສິ!!!";
+            el.style.backgroundColor = '#ff3b30';
+            
+        }
+    </script>
+</body>
+</html>

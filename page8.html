@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 8 ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <div class="content-box" id="main-content">
+            ເກມທີສອງ <br> ວັນ/ເດືອນ/ປີ ທີຄົບກັນ
+        </div>
+
+        <div class="button-zone">
+            <button class="btn btn-green" id="btn-b" onclick="sayNo(this)">11/06/2026</button>
+            <button class="btn btn-green" id="btn-n" onclick="sayYes()">11/06/2025</button>
+            <button class="btn btn-green" id="btn-b" onclick="sayNo(this)">11/07/2025</button>
+        </div>
+    </div>
+
+    <script>
+        // ເມື່ອກົດປຸ່ມສີຂຽວ ແລ້ວໄປຫນ້າຕໍ່ໄປ
+        function sayYes() {
+            window.location.href = "page9.html";
+        }
+
+        // ເມື່ອກົດປຸ່ມສີແດງ (ປຸ່ມຍ້າຍຫນີ)
+        function sayNo(el) {
+            el.innerText = "ອີກແຫລະ!!!";
+            el.style.backgroundColor = '#ff3b30';
+            
+        }
+    </script>
+</body>
+</html>

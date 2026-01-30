@@ -1,0 +1,68 @@
+/* ຈັດວາງຕໍາແຫນ່ງໃຫ້ຢູ່ເຄີ່ງກາງ */
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: gray;
+    font-family: 'Noto Sans Lao', sans-serif;
+}
+
+.container {
+    background-color: white;
+    width: 90%;
+    max-width: 600px;
+    padding: 30px;
+    border: 2px solid #000;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: #000 0px 10px 20px;
+}
+
+.content-box {
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 20px;
+    text-align: center;
+    font-size: 30px ;
+    font-weight: bold;
+    background-color: white;
+}
+
+.button-zone {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    width: 150px;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    font-size: 20px;
+    font-family: 'Noto Sans Lao', sans-serif;
+}
+
+.btn-red {
+    background-color: #ff3b30;
+    color: white;
+}
+
+.btn-green {
+    background-color: #00c767;
+    color: white;
+}
+
+.btn:hover {
+    transform: scale(1.2);
+    opacity: 0.9;
+}

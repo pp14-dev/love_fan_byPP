@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our memories ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Tahoma', sans-serif;
+            background: linear-gradient(to bottom, #33ccff 0%, #ff4d6d 100%);
+            overflow: hidden;
+            font-family: 'Noto Sans Lao', sans-serif;
+        }
+
+        .container {
+            background-color: white;
+            width: 90%;
+            max-width: 800px;
+            padding: 30px;
+            border: 2px solid #000;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: #000 0px 10px 20px;
+        }
+
+        /* เพิ่มให้แถบฟิล์มดูเป็นสีดำเหมือนในรูปที่คุณอยากได้ */
+        .content-box {
+            height: 300px;
+            border: 2px solid #000;
+            border-radius: 1px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            position: relative;
+            background-color: #1a1a1a; /* พื้นหลังสีดำแบบฟิล์ม */
+        }
+
+        .content-box::before, .content-box::after {
+            content: "▫️ ▫️ ▫️ ▫️ ▫️ ▫️ ▫️ ▫️ ▫️ ▫️ ▫️ ▫️ ▫️";
+            position: absolute;
+            width: 100%;
+            color: #fff; /* รูฟิล์มสีขาวจะเด่นกว่าบนพื้นดำ */
+            background-color: #000;
+            font-size: 18px;
+            letter-spacing: 15px;
+            z-index: 10; /* ดันขึ้นมาให้อยู่บนสุด */
+            pointer-events: none; /* เพื่อให้ยังกดคลิกรูปที่อยู่ใต้รูฟิล์มได้ */
+        }
+        .content-box::before { top: 0px; }
+        .content-box::after { bottom: 0px; }
+
+        .image-carousel {
+            display: flex;
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            animation: slideImages 60s linear infinite; /* 60 วินาทีต่อ 1 รอบการเลื่อน */
+            white-space: nowrap; /* ป้องกันไม่ให้รูปภาพขึ้นบรรทัดใหม่ */
+        }
+
+        .image-carousel img {
+            height: 100%; /* ทำให้รูปภาพสูงเต็มกล่อง */
+            width: auto;
+            object-fit: cover; /* ครอบคลุมพื้นที่โดยไม่เสียสัดส่วน */
+            margin-right: 15px; /* ระยะห่างระหว่างรูปภาพ */
+            border: 2px solid #fff; /* ขอบขาวให้รูปภาพ */
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            position: relative; 
+            z-index: 5;
+        }
+        .image-carousel img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Keyframe สำหรับ Animation การเลื่อนภาพ */
+        @keyframes slideImages {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } /* เลื่อนไปจนสุดความกว้างของรูปภาพทั้งหมด */
+        }
+
+        /* สไตล์ Popup ดูรูปใหญ่ */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1001; /* สูงกว่า background blur */
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content-img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+            object-fit: contain;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1002;
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #ff4d6d;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 24px;
+            z-index: 2000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* ทำให้ไอคอนหมุนเวลาเพลงเล่น */
+        .rotating {
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>ຮູບພາບຄວາມຈຳທີ່ຜ່ານມາ ✨</h1>
+        <h4>ດູແລ້ວຄິດຖຶງຊ່ວງເວລາໄຫນບ້າງງງ ກົດດູຮູບໄດ້ນະ</h4>
+        <div class="content-box" id="main-content">
+            <div class="image-carousel" id="image-carousel">
+                </div>
+        </div>
+
+        <div class="button-zone">
+            <button class="btn btn-green" id="btn-n" onclick="sayYes()">ກັບໄປຫນ້າແລກ</button>
+        </div>
+    </div>
+
+    <div id="imageModal" class="modal">
+        <span class="close-btn" onclick="closeImageModal()">&times;</span>
+        <img class="modal-content-img" id="fullImage">
+    </div>
+
+    <audio id="background-music" loop autoplay>
+        <source src="bg_music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="music-control" onclick="toggleMusic()">
+        <span id="music-icon">🎵</span>
+    </div>
+
+    <script>
+    // 1. รายชื่อรูปภาพ
+    const imageUrls = [
+        '1.jpeg',
+        '2.jpeg',
+        '3.jpeg',
+        '4.jpeg',
+        '5.jpeg',
+        '6.jpeg',
+        '7.jpeg',
+        '8.jpeg',
+        '9.jpeg',
+        '10.jpeg',
+        '11.jpeg',
+        '12.jpeg',
+        '13.jpeg',
+        '14.jpeg',
+        '15.jpeg',
+        '16.jpeg',
+        '17.jpeg',
+        '18.jpeg',
+        '19.jpeg',
+        '20.jpeg',
+    ];
+
+    const carousel = document.getElementById('image-carousel');
+    const fullImage = document.getElementById('fullImage');
+    const imageModal = document.getElementById('imageModal');
+    const bgMusic = document.getElementById('background-music');
+
+    // 2. ฟังก์ชันสร้างรูปภาพ (สร้างเสร็จแล้วเบิ้ลชุดรูปภาพทันที)
+    function renderImages() {
+        carousel.innerHTML = ''; 
+
+        imageUrls.forEach(url => {
+            const img = document.createElement('img');
+            img.src = url;
+            img.loading = "lazy";
+            carousel.appendChild(img);
+        });
+
+        // ก๊อปปี้รูปชุดเดิมมาต่อท้ายเพื่อให้เลื่อนแบบไร้รอยต่อ (Seamless Loop)
+        carousel.innerHTML += carousel.innerHTML;
+    }
+
+    // 3. ฟังก์ชันดักจับการคลิก (Event Delegation)
+    // วิธีนี้แก้ปัญหา "กดดูรูปไม่ได้" เพราะเราดักที่ตัว carousel ไม่ใช่ที่ตัวรูป
+    carousel.addEventListener('click', function(e) {
+        if (e.target.tagName === 'IMG') {
+            const clickedSrc = e.target.src;
+            openImageModal(clickedSrc);
+        }
+    });
+
+    // 4. ฟังก์ชันเปิด/ปิด Modal
+    function openImageModal(imageUrl) {
+        fullImage.src = imageUrl;
+        imageModal.style.display = 'flex';
+        // (Optional) ถ้าอยากให้เพลงเบาลงตอนดูรูปก็ใส่ตรงนี้ได้ครับ
+    }
+
+    function closeImageModal() {
+        imageModal.style.display = 'none';
+    }
+
+    // 5. ระบบควบคุมเพลง
+    function toggleMusic() {
+        const musicIcon = document.getElementById('music-icon');
+        const musicBtn = document.querySelector('.music-control');
+        
+        if (bgMusic.paused) {
+            bgMusic.play().catch(e => console.log("Play blocked by browser"));
+            musicIcon.innerText = "🎵";
+            musicBtn.classList.add('rotating');
+        } else {
+            bgMusic.pause();
+            musicIcon.innerText = "🔇";
+            musicBtn.classList.remove('rotating');
+        }
+    }
+
+    // 6. เล่นเพลงอัตโนมัติเมื่อคลิกครั้งแรกในหน้าเว็บ
+    document.body.addEventListener('click', function() {
+        if (bgMusic.paused) {
+            bgMusic.play();
+            const musicBtn = document.querySelector('.music-control');
+            if(musicBtn) musicBtn.classList.add('rotating');
+        }
+    }, { once: true });
+
+    // 7. กลับหน้าแรก
+    function sayYes() {
+        bgMusic.pause();
+        window.location.href = "index.html";
+    }
+
+    // เริ่มทำงานเมื่อโหลดหน้าเสร็จ
+    window.onload = renderImages;
+</script>
+</body>
+</html>

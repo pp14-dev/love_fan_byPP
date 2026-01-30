@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 7 ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: linear-gradient(to bottom, #33ccff 0%, #ff4d6d 100%);
+        }
+        .heart {
+            position: fixed;
+            bottom: -50px;
+            font-size: 2rem;
+            color: #ff4d6d;
+            user-select: none;
+            pointer-events: none;
+            z-index: 999;
+            animation: floating 4s linear forwards;
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="content-box" id="main-content">
+            ວ້າວວວ 😝 <br> ນ່າຮັກທີ່ສຸດດດ 🥰 
+        </div>
+
+        <div class="button-zone">
+            <button class="btn btn-green" id="btn-n" onclick="sayYes()">ໄປຕໍ່</button>
+        </div>
+    </div>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            
+            heart.style.left = Math.random() * 100 + "vw";
+            
+            const size = Math.random() * 40 + 60;
+            heart.style.fontSize = size + "px";
+            
+            heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        window.onload = function() {
+            for(let i=0; i<15; i++) {
+                setTimeout(createHeart, i * 200);
+            }
+            
+            setInterval(createHeart, 500);
+        };
+
+        function sayYes() {
+            window.location.href = "page10.html";
+        }
+    </script>
+</body>
+</html>
